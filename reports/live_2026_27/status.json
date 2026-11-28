@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-23 06:53 UTC",
+ "updated": "2026-11-28 21:37 UTC",
  "L1": {
   "may": {
    "entry": "2026-05-22",
    "spread_at_entry": 0.209,
-   "last_date": "2026-11-23",
-   "spread_last": 0.038,
-   "pnl_last": 1550,
+   "last_date": "2026-11-27",
+   "spread_last": 0.025,
+   "pnl_last": 1680,
    "worst_pnl": -660,
    "worst_drawdown": -510,
    "expired": false
@@ -14,15 +14,23 @@
   "nov": {
    "entry": "2026-11-06",
    "spread_at_entry": 0.052,
-   "last_date": "2026-11-23",
-   "spread_last": 0.038,
-   "pnl_last": -20,
+   "last_date": "2026-11-27",
+   "spread_last": 0.025,
+   "pnl_last": 110,
    "worst_pnl": -280,
    "worst_drawdown": -120,
    "expired": false
   }
  },
  "L2": {
-  "weeks_scored": 1
+  "weeks_scored": 2,
+  "SS_front": -0.671,
+  "corr_front": -1.0,
+  "SS_front+pers": 0.314,
+  "corr_front+pers": -1.0,
+  "SS_pers": 0.847,
+  "corr_pers": -1.0,
+  "dSS_front_vs_pers": -1.518,
+  "dSS_frontpers_vs_pers": -0.533
  }
 }
