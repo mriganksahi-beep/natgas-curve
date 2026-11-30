@@ -7,7 +7,8 @@ import matplotlib.pyplot as plt
 from src.tool import monitor as M, physical as PH, storage_map as SM
 
 BLUE, ORANGE, INK, INK2, SURF, GRID = "#2a78d6", "#eb6834", "#0b0b0b", "#52514e", "#fcfcfb", "#e4e3df"
-AS_OF, Y = "2026-11-17", 2027
+Y = 2027
+AS_OF = str(pd.read_csv("data/processed/tool_live/readings.csv").iloc[-1].as_of)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.facecolor": SURF, "figure.facecolor": SURF})
 
