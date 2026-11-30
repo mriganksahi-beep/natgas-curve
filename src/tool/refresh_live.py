@@ -23,11 +23,13 @@ FUT = ROOT / "data/raw/ng_curve_daily.csv"
 def merge(opt_upd, fut_upd):
     o = pd.read_csv(OPT, low_memory=False)
     u = pd.read_csv(opt_upd)
+    u = u[u.settle > 0]
     key = ["date", "root", "cy", "cm", "cp", "k_raw"]
     o = pd.concat([o, u]).drop_duplicates(key, keep="last").sort_values(["date", "root", "cy", "cm", "cp", "k_raw"])
     o.to_csv(OPT, index=False, compression="gzip")
     f = pd.read_csv(FUT)
     g = pd.read_csv(fut_upd)
+    g.loc[g.settle <= 0, 'settle'] = float('nan')
     key = ["date", "contract_year", "contract_month"]
     f = pd.concat([f, g[f.columns.intersection(g.columns)]]).drop_duplicates(key, keep="last").sort_values(
         ["contract_year", "contract_month", "date"])

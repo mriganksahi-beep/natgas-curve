@@ -48,7 +48,16 @@ def weather(start="2000-01-01"):
                                     "tmax_f": d["temperature_2m_max"], "tmin_f": d["temperature_2m_min"]}))
         print(f"{city}: {len(d['time'])} days", flush=True)
         time.sleep(20)
-    pd.concat(frames).to_csv(out / "daily_temps_2000.csv", index=False)
+    new = pd.concat(frames)
+    f = out / "daily_temps_2000.csv"
+    if start != "2000-01-01" and f.exists():  # incremental: merge the recent window into the full file
+        old = pd.read_csv(f)
+        new = pd.concat([old, new]).drop_duplicates(["date", "city"], keep="last").sort_values(["city", "date"])
+    new.to_csv(f, index=False)
+
+
+def weather_recent():
+    weather(start=(pd.Timestamp.utcnow().tz_localize(None) - pd.Timedelta(days=45)).strftime("%Y-%m-%d"))
 
 
 def eia():
@@ -97,4 +106,4 @@ def eia_monthly():
 
 
 if __name__ == "__main__":
-    {"weather": weather, "eia": eia, "eia_monthly": eia_monthly}[sys.argv[1]]()
+    {"weather": weather, "weather_recent": weather_recent, "eia": eia, "eia_monthly": eia_monthly}[sys.argv[1]]()

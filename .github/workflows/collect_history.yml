@@ -137,7 +137,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install pandas requests
       - run: python -m src.collect.history eia
-      - run: python -m src.collect.history weather
+      - run: python -m src.collect.history ${{ inputs.what == 'recent' && 'weather_recent' || 'weather' }}
       - uses: actions/upload-artifact@v4
         with: {name: "other", path: "data/raw/eia/\ndata/weather/"}
 
