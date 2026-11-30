@@ -84,16 +84,16 @@ The comparison between prices and fundamentals also separates two things that a 
 When option prices imply a shortage that the physical evidence does not support, the difference is a measure of that fear. Finally, the open questions in section 6 cannot be answered without a record of how the premium varies from week to week. The monitor exists to build that record.
 
 ![Figure 3](reports/tool/figures/monitor.png)
-*Figure 3. Left: the distribution of end-March 2027 storage relative to its five-year average, as implied by option prices (blue) and by a physical model of storage and weather (orange), on 17 November 2026. Right: each model's probability of a shortfall of 400 billion cubic feet or more, averaged over each winter.*
+*Figure 3. Left: the distribution of end-March 2027 storage relative to its five-year average, as implied by option prices (blue) and by a physical model of storage and weather (orange), on 27 November 2026. Right: each model's probability of a shortfall of 400 billion cubic feet or more, averaged over each winter.*
 
 The monitor takes two readings each week from November to mid-February. Each is recorded in the [monitor log](reports/monitor/README.md).
 
 **First, it compares the movement implied by current option prices with the movement the spread is actually showing.**
-- On 17 November 2026, the options implied movement of about 47 cents a year, while over the previous four weeks the spread had moved at about 10 cents a year.
+- On 27 November 2026, the options implied movement of about 37 cents a year, while over the previous four weeks the spread had moved at about 11 cents a year.
 - At the same point in past winters, the options overstated the spread's subsequent movement in 10 of 13 cases, typically by a factor of two.
 
 **Second, it translates option prices into the probability the market assigns to a storage shortfall, and sets this beside the probability given by the physical model.**
-- On 17 November 2026, the options implied a 12% chance that end-March storage would fall 400 billion cubic feet or more below its five-year average. The physical model gave 9%.
+- On 27 November 2026, the options implied a 10% chance that end-March storage would fall 400 billion cubic feet or more below its five-year average. The physical model gave 11%, so this winter the market and the fundamentals broadly agree.
 - This second measure was tested before use, and it failed. From 2022 to 2026 no such shortfall occurred, yet the options assigned it a probability of 15% to 25% every year. A simple historical average therefore proved more accurate.
 - The failure is consistent with a premium, since the market once again paid for protection it did not need. Five uneventful winters, however, cannot distinguish a premium from a lack of skill.
 - The monitor therefore reports what the market is pricing, and makes no claim about where storage will end up.
