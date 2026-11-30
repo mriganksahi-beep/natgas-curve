@@ -1,6 +1,6 @@
 # The winter squeeze premium in US natural gas
 
-*Working paper, November 2026 · [pre-registration log](reports/protocol.md) · [holdout results](reports/holdout/) · [live monitor](reports/monitor/README.md)*
+*Mrigank Shekhar Sahi · Working paper, November 2026 · [pre-registration log](reports/protocol.md) · [holdout results](reports/holdout/) · [live monitor](reports/monitor/README.md)*
 
 ## Abstract
 
@@ -49,6 +49,7 @@ The physical link of the chain holds well.
 
 The link from storage to prices does not hold in any way that can be exploited.
 - **Surprises.** Storage reports that differ from normal explain about 2% of the weekly movement in the March–April price spread.
+- **Scope.** This finding concerns forecasts built from public data. A forecast of supply and demand that is better informed than the market's consensus is a different matter, and nothing here speaks against its value.
 - **Timing.** Prices respond to weather forecasts as soon as those forecasts are issued, often a week or more before the storage report confirms their effect. By the time storage is known, the information is already in the price.
 - **Trading rules.** Consistent with this, none of the trading rules built on storage survived the final test. A rule that bet on the reversal of unexplained price moves worked from 2010 to 2021 but failed in the earlier decade.
 - **Options.** Option prices did not predict the direction of futures prices either.
@@ -99,7 +100,7 @@ The monitor takes two readings each week from November to mid-February. Each is 
 
 ## 6. Conclusion
 
-The chain from weather to prices holds in its physical link and breaks where prices enter. Storage can be forecast, but prices have already responded to the weather that drives it. What survives is not a means of predicting prices but a regularity in how the market prices risk. Buyers of protection against a late-winter shortage pay more than the protection turns out to be worth, in futures and in options alike, and the sellers of that protection are occasionally exposed to severe losses.
+The chain from weather to prices holds in its physical link and breaks where prices enter. Storage can be forecast from public data, but prices have already responded to the weather that drives it. What survives is not a means of predicting prices but a regularity in how the market prices risk. Buyers of protection against a late-winter shortage pay more than the protection turns out to be worth, in futures and in options alike, and the sellers of that protection are occasionally exposed to severe losses.
 
 Three questions remain open:
 - whether the premium can be collected after costs;
