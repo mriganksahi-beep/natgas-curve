@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: "all | gefs_reforecast | gefs_wed | gefs_sd | gefs_operational | cpc | other | eia_monthly"
+        description: "all | gefs_reforecast | gefs_wed | gefs_sd | gefs_operational | cpc | other | eia_monthly | recent"
         default: all
 
 permissions:
@@ -92,6 +92,19 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: "gefs_op_${{ matrix.span.tag }}", path: data/forecasts/gefs/}
 
+  gefs_recent:
+    if: inputs.what == 'recent'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install pandas numpy requests pygrib
+      - run: python -m src.collect.gefs operational $(date -u -d '-12 days' +%F) $(date -u -d '-1 day' +%F) recent
+      - uses: actions/upload-artifact@v4
+        with: {name: "gefs_op_recent", path: data/forecasts/gefs/}
+
   cpc:
     if: inputs.what == 'all' || inputs.what == 'cpc'
     runs-on: ubuntu-latest
@@ -115,7 +128,7 @@ jobs:
         with: {name: "cpc_${{ matrix.span.tag }}", path: data/forecasts/cpc/}
 
   other:
-    if: inputs.what == 'all' || inputs.what == 'other'
+    if: inputs.what == 'all' || inputs.what == 'other' || inputs.what == 'recent'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -142,7 +155,7 @@ jobs:
         with: {name: "other_eia_monthly", path: "data/raw/eia/storage_monthly_series_bulk.csv"}
 
   commit:
-    needs: [gefs_reforecast, gefs_wed, gefs_sd_rf, gefs_operational, cpc, other, eia_monthly]
+    needs: [gefs_reforecast, gefs_wed, gefs_sd_rf, gefs_operational, gefs_recent, cpc, other, eia_monthly]
     if: always()
     runs-on: ubuntu-latest
     steps:
