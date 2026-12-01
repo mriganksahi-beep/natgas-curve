@@ -1,12 +1,12 @@
 # The winter squeeze premium in US natural gas
 
-*Mrigank Shekhar Sahi · Working paper, November 2026 · [pre-registration log](reports/protocol.md) · [holdout results](reports/holdout/) · [live monitor](reports/monitor/README.md)*
+*Mrigank Shekhar Sahi · Working paper, December 2026 · [pre-registration log](reports/protocol.md) · [holdout results](reports/holdout/) · [live monitor](reports/monitor/README.md)*
 
 ## Abstract
 
 This paper asks whether public information about weather and gas storage can be used to anticipate prices in the US natural gas market. Storage proves to be quite predictable from the weather. Prices, however, respond to the weather well before the storage data confirm its effect, so a storage forecast says little about prices that the market does not already know.
 
-One effect nonetheless survives every test: the market pays a persistent premium for protection against a gas shortage at the end of winter.
+One effect nonetheless survives out-of-sample testing: the market pays a persistent premium for protection against a gas shortage at the end of winter.
 - Selling the March–April futures spread in December and holding it to expiry earned money in 21 of 26 winters.
 - Options on these spreads were priced for 27% to 39% more price movement than subsequently occurred, and the pattern was confirmed in a holdout period that was tested only once.
 
@@ -32,7 +32,7 @@ Every test followed the same procedure, designed to prevent the results from bei
 
 1. **Each hypothesis was written down before any results were seen**, together with the rule for judging whether it had succeeded. These records, and the exact code used, are committed to this repository with timestamps.
 2. **The models were developed on data from 2010 to 2021.** The years 2022 to 2026 were withheld and used for a single final test. The futures results were also tested once on the earlier decade, 2000 to 2010.
-3. **Uncertainty was measured winter by winter.** Daily observations within one winter are closely related, and treating them as independent would overstate the strength of the evidence.
+3. **Uncertainty was measured with related observations kept together.** Confidence intervals resample whole winters, or blocks of consecutive weeks, because observations close together in time are related, and treating them as independent would overstate the strength of the evidence.
 4. **Every final result is published, whether or not it supported the hypothesis.**
 
 The weather and storage data are public and come from the US Energy Information Administration and the US weather service. The futures and options prices are exchange data purchased from a data vendor. Because those prices are licensed, the repository contains the code and the results derived from them but not the prices themselves.
@@ -66,7 +66,7 @@ March is the last month of the heating season. If storage runs short, the price 
 - *The earlier decade.* The pattern also held from 2000 to 2010, a decade examined only in the final test.
 
 **The options market.**
-- *Why options should show the premium.* An option on the spread pays its holder when the spread moves far from its current level. A call option pays when March rises well above April, which is the shortage itself, so buying one is a direct way of buying protection. The fair price of such an option depends on how far the spread can be expected to move: the larger the expected movement, the more the option is worth. It follows that if buyers pay more than the protection is worth, option prices will be higher than the spread's actual movement justifies. Equivalently, when the price is translated back into an expected movement, it implies more movement than occurs.
+- *Why options should show the premium.* An option on the spread pays its holder only if the spread moves far enough from its current level. A call option pays when March rises well above April, which is the shortage itself, so buying one is a direct way of buying protection. The fair price of such an option depends on how far the spread can be expected to move: the larger the expected movement, the more the option is worth. It follows that if buyers pay more than the protection is worth, option prices will be higher than the spread's actual movement justifies. Equivalently, when the price is translated back into an expected movement, it implies more movement than occurs.
 - *The test.* The movement implied by each option's price was compared with the movement the spread actually showed before the option expired.
 - *Development period.* Between 2010 and 2021, options implied 39% more movement than occurred.
 - *Withheld period.* For the years 2022 to 2026, the test was fixed in advance and run once. Options implied 27% more movement than occurred, with a 95% confidence interval of 7% to 52%. The premium was present in four of the six gas years in this period; the clearest exception was 2022, the year of the energy crisis, when the spread moved more than the options had implied.
@@ -81,7 +81,7 @@ The comparison between prices and fundamentals also separates two things that a 
 - The first is how likely a shortage is.
 - The second is how much the market fears it.
 
-When option prices imply a shortage that the physical evidence does not support, the difference is a measure of that fear. Finally, the open questions in section 6 cannot be answered without a record of how the premium varies from week to week. The monitor exists to build that record.
+When option prices imply a shortage that the physical evidence does not support, the difference is, in principle, a measure of that fear; as reported below, this measure has not yet passed its test. Finally, the open questions in section 6 cannot be answered without a record of how the premium varies from week to week. The monitor exists to build that record.
 
 ![Figure 3](reports/tool/figures/monitor.png)
 *Figure 3. Left: the distribution of end-March 2027 storage relative to its five-year average, as implied by option prices (blue) and by a physical model of storage and weather (orange), on 27 November 2026. Right: each model's probability of a shortfall of 400 billion cubic feet or more, averaged over each winter.*
@@ -90,7 +90,7 @@ The monitor takes two readings each week from November to mid-February. Each is 
 
 **First, it compares the movement implied by current option prices with the movement the spread is actually showing.**
 - On 27 November 2026, the options implied movement of about 37 cents a year, while over the previous four weeks the spread had moved at about 11 cents a year.
-- At the same point in past winters, the options overstated the spread's subsequent movement in 10 of 13 cases, typically by a factor of two.
+- At the same point in past winters, the options overstated the spread's subsequent movement in 10 of 13 cases, typically by a factor of two. This is a larger gap than the average across all spreads and dates reported in section 4, which is consistent with protection for March being priced most richly in early winter.
 
 **Second, it translates option prices into the probability the market assigns to a storage shortfall, and sets this beside the probability given by the physical model.**
 - On 27 November 2026, the options implied a 10% chance that end-March storage would fall 400 billion cubic feet or more below its five-year average. The physical model gave 11%, so this winter the market and the fundamentals broadly agree.
@@ -186,6 +186,8 @@ The monitor and the live forecast record are designed to answer these questions 
 | `src/collect/` | Data collection, run by GitHub Actions |
 | `src/v4/`, `src/v5/` | Weather-forecast and options studies |
 | `src/tool/` | Monitor, final test, figures |
+| `reports/protocol.md` | Pre-registration log: every hypothesis and rule, with dates |
+| `reports/holdout/` | Every final-test result, passed or failed |
 | `reports/monitor/` | Monitor log |
 | `tests/` | Checks that no forecast uses future data |
 
