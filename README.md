@@ -200,6 +200,10 @@ python -m src.model2
 ![End-of-season scenarios](reports/figures/model2_fans.png)
 </details>
 
+## Declaration of AI use
+
+This project used Claude, an AI assistant made by Anthropic, to write most of the code, run the analyses and draft the text, under the author's direction. The author chose the research questions, decided which lines of inquiry to pursue or abandon, required every test to be written down before its results were seen, and reviewed the results and the text. The author takes full responsibility for the content.
+
 ## About
 
 This is an independent research project by Mrigank Shekhar Sahi, an equity research associate based in New Delhi. It was carried out in his own time using public data and purchased exchange data. Comments, corrections and questions are welcome through the repository's issues.
