@@ -156,6 +156,7 @@ The monitor and the live forecast record are designed to answer these questions 
 **A.5 Futures premium (section 4, Figure 1 left).**
 - *Trade.* For each winter from 2001 to 2026, the March–April spread is sold at the settlement price on the first trading day of December. It is valued at the March option expiry.
 - *Profit.* The entry spread minus the exit spread, multiplied by 10,000 MMBtu.
+- *Earlier count.* The [v4 summary](reports/holdout/SUMMARY_v4.md) reports 21 of 25 winters, because it used a November entry for 2011–2021 and a December entry elsewhere. The single December rule used in this paper gives 21 of 26.
 - *Costs.* None are deducted. A round trip costs roughly $100–200 per spread, small relative to the median gain.
 
 **A.6 Options premium (section 4, Figure 1 right).**
