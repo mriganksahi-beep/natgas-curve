@@ -1,10 +1,12 @@
 name: Weekly live storage forecast
 
-# Wednesdays 12:00 UTC: always before EIA's release (normally Thursday 10:30 ET;
-# holiday weeks move it to Wednesday noon ET at the earliest).
+# Mondays 12:00 UTC, with a Tuesday backup: well before EIA's release (normally Thursday 10:30 ET;
+# holiday weeks move it to Wednesday). GitHub can delay scheduled runs by hours, so a Wednesday-only
+# schedule missed the Thanksgiving-week report (25 Nov 2026). A second run in a week is a no-op.
 on:
   schedule:
-    - cron: "0 12 * * 3"
+    - cron: "0 12 * * 1"
+    - cron: "0 12 * * 2"
   workflow_dispatch: {}
 
 permissions:
