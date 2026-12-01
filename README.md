@@ -203,3 +203,5 @@ python -m src.model2
 ## About
 
 This is an independent research project by Mrigank Shekhar Sahi, an equity research associate based in New Delhi. It was carried out in his own time using public data and purchased exchange data. Comments, corrections and questions are welcome through the repository's issues.
+
+The code and reports are released under the [MIT License](LICENSE). Licensed exchange data are not included, and nothing here is investment advice.
