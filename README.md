@@ -44,8 +44,8 @@ The weather and storage data are public and come from the US Energy Information 
 
 The physical link of the chain holds well.
 - **Weekly changes.** A regression predicts each week's change in US gas storage from temperatures, weighted by where gas is consumed. Over 253 weeks that the model had not seen, its average error was 13.8 billion cubic feet, compared with 31.3 for the conventional benchmark, the five-year average.
-- **End of season.** To forecast storage at the end of the season, the model is run forward through the weather of about twenty past winters, which produces a range of possible outcomes. Ranges intended to contain the true outcome 80% of the time contained it 85% to 93% of the time in the final test. The model's statement of its own uncertainty was therefore reliable, and if anything slightly cautious.
-- **Live record.** Since 18 November 2026 the model has published a forecast every week, before each official storage report. These forecasts are recorded in the [live forecast log](reports/live_forecasts.csv).
+- **End of season.** To forecast storage at the end of the season, the model is run forward through the weather of about twenty past winters, which produces a range of possible outcomes. Ranges intended to contain the true outcome 80% of the time contained it 84% to 90% of the time in the final test. The model's statement of its own uncertainty was therefore reliable, and if anything slightly cautious.
+- **Live record.** Since 18 November 2026 the model has been run live, and each forecast is committed to this repository before the official storage report it predicts. The forecasts and their errors are recorded in the [live forecast log](reports/live_forecasts.csv). The week of Thanksgiving was missed, because the scheduled run was delayed beyond that week's early report; the schedule has since been moved earlier in the week.
 
 The link from storage to prices does not hold in any way that can be exploited.
 - **Surprises.** Storage reports that differ from normal explain about 2% of the weekly movement in the March–April price spread.
@@ -69,7 +69,7 @@ March is the last month of the heating season. If storage runs short, the price 
 - *Why options should show the premium.* An option on the spread pays its holder when the spread moves far from its current level. A call option pays when March rises well above April, which is the shortage itself, so buying one is a direct way of buying protection. The fair price of such an option depends on how far the spread can be expected to move: the larger the expected movement, the more the option is worth. It follows that if buyers pay more than the protection is worth, option prices will be higher than the spread's actual movement justifies. Equivalently, when the price is translated back into an expected movement, it implies more movement than occurs.
 - *The test.* The movement implied by each option's price was compared with the movement the spread actually showed before the option expired.
 - *Development period.* Between 2010 and 2021, options implied 39% more movement than occurred.
-- *Withheld period.* For the years 2022 to 2026, the test was fixed in advance and run once. Options implied 27% more movement than occurred, with a 95% confidence interval of 7% to 52%. The result held through the 2022 energy crisis.
+- *Withheld period.* For the years 2022 to 2026, the test was fixed in advance and run once. Options implied 27% more movement than occurred, with a 95% confidence interval of 7% to 52%. The premium was present in four of the six gas years in this period; the clearest exception was 2022, the year of the energy crisis, when the spread moved more than the options had implied.
 
 **Collecting the premium.** Whether it can be collected after trading costs has not been established. A strategy that sold these options was profitable in the final test, but not by a margin large enough to rule out chance, and it lost money in the earlier period.
 
@@ -198,3 +198,7 @@ python -m src.model2
 ![Weekly model holdout](reports/figures/model1_holdout.png)
 ![End-of-season scenarios](reports/figures/model2_fans.png)
 </details>
+
+## About
+
+This is an independent research project by Mrigank Shekhar Sahi, an equity research associate based in New Delhi. It was carried out in his own time using public data and purchased exchange data. Comments, corrections and questions are welcome through the repository's issues.
