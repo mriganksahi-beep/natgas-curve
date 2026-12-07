@@ -8,6 +8,7 @@ This page records the monitor described in section 5 of the [paper](../../README
 | 2026-11-13 | $0.47 | $0.09 | 13% | 11% | 4% |
 | 2026-11-20 | $0.42 | $0.10 | 12% | 12% | 3% |
 | 2026-11-27 | $0.37 | $0.11 | 10% | 11% | 4% |
+| 2026-12-04 | $0.44 | $0.11 | 14% | 6% | 3% |
 
 **How to read the table.**
 - The second and third columns compare the price of protection with the movement it protects against. In mid-November of past winters, the implied movement exceeded the movement that followed in 10 of 13 cases.
