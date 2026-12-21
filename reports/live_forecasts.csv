@@ -2,4 +2,5 @@ forecast_made_utc,week_ending,forecast_change_bcf,lo80_change_bcf,hi80_change_bc
 2026-11-18 15:18,2026-11-13,7,-14,34,-25,3862,3869,99.5,16.9,forecast-api past_days,Model 1 v2 (ridge),20.0,13.0,"Made with v2, whose 5-year average drifted up to 6 days (fixed in v3 later the same day). Calendar-aligned 5-year average for this week is +27 Bcf, not -25. Forecast kept as logged."
 2026-12-01 09:05,2026-11-27,-2,-25,25,-34,3858,3856,129.8,8.2,forecast-api past_days,Model 1 v3 (ridge),-24.0,-22.0,
 2026-12-07 07:56,2026-12-04,-34,-57,-7,-113,3834,3800,127.6,13.0,forecast-api past_days,Model 1 v3 (ridge),-23.0,11.0,
-2026-12-15 09:32,2026-12-11,-30,-52,-3,-97,3811,3781,136.2,14.3,forecast-api past_days,Model 1 v3 (ridge),,,
+2026-12-15 09:32,2026-12-11,-30,-52,-3,-97,3811,3781,136.2,14.3,forecast-api past_days,Model 1 v3 (ridge),-55.0,-25.0,
+2026-12-21 20:50,2026-12-18,-83,-106,-57,-98,3756,3673,163.9,6.8,forecast-api past_days,Model 1 v3 (ridge),,,
